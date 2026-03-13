@@ -1,0 +1,257 @@
+:root {
+  --bg: #f5efe6;
+  --panel: rgba(255, 251, 245, 0.92);
+  --text: #1f2933;
+  --muted: #52606d;
+  --line: rgba(31, 41, 51, 0.1);
+  --accent: #0f766e;
+  --pending: #b45309;
+  --approved: #166534;
+  --rejected: #b91c1c;
+  --shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(180, 83, 9, 0.15), transparent 22%),
+    linear-gradient(180deg, #f8f4ec 0%, var(--bg) 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  background: var(--text);
+  color: white;
+}
+
+button.secondary {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.approve {
+  background: var(--approved);
+}
+
+.reject {
+  background: var(--rejected);
+}
+
+.login-shell,
+.app-shell {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.login-shell {
+  display: grid;
+  place-items: center;
+}
+
+.login-card,
+.panel,
+.summary-card,
+.task-card {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow);
+}
+
+.login-card {
+  width: min(920px, 100%);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  border-radius: 28px;
+  padding: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.login-form,
+.task-form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.seed-users {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.topbar,
+.panel-header.split,
+.task-card-header,
+.actions,
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.summary-grid,
+.content-grid,
+.task-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.5rem 0;
+}
+
+.summary-card {
+  border-radius: 24px;
+  padding: 1.25rem;
+}
+
+.summary-card strong {
+  display: block;
+  font-size: 2.2rem;
+  margin-top: 0.6rem;
+}
+
+.pending strong {
+  color: var(--pending);
+}
+
+.approved strong {
+  color: var(--approved);
+}
+
+.rejected strong {
+  color: var(--rejected);
+}
+
+.content-grid {
+  grid-template-columns: 360px minmax(0, 1fr);
+  align-items: start;
+}
+
+.panel {
+  border-radius: 28px;
+  padding: 1.5rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.task-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.task-card {
+  border-radius: 22px;
+  padding: 1.25rem;
+  border-left: 6px solid transparent;
+}
+
+.status-pending {
+  border-left-color: var(--pending);
+}
+
+.status-approved {
+  border-left-color: var(--approved);
+}
+
+.status-rejected {
+  border-left-color: var(--rejected);
+}
+
+.task-card dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.task-card dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.task-card dd {
+  margin: 0.2rem 0 0;
+}
+
+.badge,
+.user-pill {
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.error-banner {
+  border-radius: 16px;
+  padding: 0.8rem 1rem;
+  background: rgba(185, 28, 28, 0.12);
+  color: var(--rejected);
+}
+
+@media (max-width: 900px) {
+  .login-card,
+  .content-grid,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar,
+  .topbar-actions,
+  .panel-header.split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
